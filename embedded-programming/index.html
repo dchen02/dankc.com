@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedded Programming - Dan K Chen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Google tag (gtag.js) consent mode dataLayer added by Site Kit -->
+<script id="google_gtagjs-js-consent-mode-data-layer">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500});
+window._googlesitekitConsentCategoryMap = {"statistics":["analytics_storage"],"marketing":["ad_storage","ad_user_data","ad_personalization"],"functional":["functionality_storage","security_storage"],"preferences":["personalization_storage"]};
+window._googlesitekitConsents = {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500};
+</script>
+<!-- End Google tag (gtag.js) consent mode dataLayer added by Site Kit -->
+<meta name="description" content="There are many ways to program tiny44, Arduino or C code is what I tried this week. I was able to hook up and light sensor to make an LED go on and off. By learning how to program with C, you get to see what went on behind the&hellip;">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="index.html">
+<meta property="og:url" content="../wpse-assets/2a66cabc2f770e66.bin">
+<meta property="og:site_name" content="Dan K Chen">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:author" content="">
+<meta property="article:publisher" content="">
+<meta property="article:section" content="Explorations">
+<meta property="og:title" content="Embedded Programming - Dan K Chen">
+<meta property="og:description" content="There are many ways to program tiny44, Arduino or C code is what I tried this week. I was able to hook up and light sensor to make an LED go on and off. By learning how to program with C, you get to see what went on behind the&hellip;">
+<meta property="og:image" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/emb2.jpg?fit=750%2C562&#038;ssl=1">
+<meta property="og:image:secure_url" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/emb2.jpg?fit=750%2C562&#038;ssl=1">
+<meta property="og:image:width" content="750">
+<meta property="og:image:height" content="562">
+<meta property="fb:pages" content="">
+<meta property="fb:app_id" content="">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="">
+<meta name="twitter:creator" content="">
+<meta name="twitter:title" content="Embedded Programming - Dan K Chen">
+<meta name="twitter:description" content="There are many ways to program tiny44, Arduino or C code is what I tried this week. I was able to hook up and light sensor to make an LED go on and off. By learning how to program with C, you get to see what went on behind the&hellip;">
+<meta name="twitter:image" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/emb2.jpg?fit=750%2C562&#038;ssl=1">
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='preconnect' href='//i0.wp.com' />
+<link rel='preconnect' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Dan K Chen &raquo; Feed" href="../feed/index.html" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="../wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdankc.com%2Fembedded-programming%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="../wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdankc.com%2Fembedded-programming%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='parmesan-style-css' href='../wp-content/themes/dankc_ai/style.css' media='all' />
+<link rel='stylesheet' id='parmesan-font-css' href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&#038;display=swap&#038;ver=7.1.1' media='all' />
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-LZNJLS1QRM" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["dankc.com"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-LZNJLS1QRM", {"googlesitekit_post_type":"post"});
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="../wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="../wp-json/wp/v2/posts/17/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="../xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.1" />
+<link rel='shortlink' href='../?p=17' />
+<meta name="generator" content="Site Kit by Google 1.187.0" />
+<!-- Google AdSense meta tags added by Site Kit -->
+<meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236">
+<meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com">
+<!-- End Google AdSense meta tags added by Site Kit -->
+</head>
+<body class="wp-singular post-template-default single single-post postid-17 single-format-standard wp-theme-dankc_ai">
+        <header class="flex flex-align">
+        <a class="screen-reader-text" href="#content">Skip to Content</a>
+        <a href="../index.html" class="flex flex-align">
+                        <div>
+                Dan K Chen            </div>
+        </a>
+        <div class="menu-menu-1-container"><ul id="menu-menu-1" class="menu"><li id="menu-item-3114" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-3114"><a href="../category/design/index.html">Design</a>
+<ul class="sub-menu">
+	<li id="menu-item-3116" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-3116"><a href="../category/design/interaction/index.html">Interactive</a></li>
+</ul>
+</li>
+<li id="menu-item-3115" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-3115"><a href="../category/explorations/index.html">Explorations</a></li>
+<li id="menu-item-3293" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3293"><a href="../about/index.html">About</a></li>
+</ul></div>    </header>
+    <div id="content" class="parmesan-post container flex flex-justify">
+        <div class="content flex flex-column">
+            <div class="heading">Embedded Programming</div>
+            <h2>Programing with .c and ,make</h2>
+<p>To program my board, I use the hello.ftdi.44.echo.c file (first block) and hello.ftdi.44.echo.c.make (2nd block) as template.</p>
+<pre class="codearea">// hello.ftdi.44.echo.c
+//
+// 115200 baud FTDI character echo, with flash string
+//
+// set lfuse to 0x7E for 20 MHz xtal
+//
+// Neil Gershenfeld
+// 12/8/10
+//
+// (c) Massachusetts Institute of Technology 2010
+// Permission granted for experimental and personal use;
+// license for commercial sale available from MIT.
+//
+
+#include &lt;avr/io.h&gt;
+#include &lt;util/delay.h&gt;
+#include &lt;avr/pgmspace.h&gt;
+
+#define output(directions,pin) (directions |= pin) // set port direction for output
+#define set(port,pin) (port |= pin) // set port pin
+#define clear(port,pin) (port &amp;= (~pin)) // clear port pin
+#define pin_test(pins,pin) (pins &amp; pin) // test for port pin
+#define bit_test(byte,bit) (byte &amp; (1 &lt;&lt; bit)) // test for bit set
+#define bit_delay_time 8.5 // bit delay for 115200 with overhead
+#define bit_delay() _delay_us(bit_delay_time) // RS232 bit delay
+#define half_bit_delay() _delay_us(bit_delay_time/2) // RS232 half bit delay
+#define char_delay() _delay_ms(10) // char delay
+
+#define serial_port PORTA
+#define serial_direction DDRA
+#define serial_pins PINA
+#define serial_pin_in (1 &lt;&lt; PA0)
+#define serial_pin_out (1 &lt;&lt; PA1)
+
+#define max_buffer 25
+
+void get_char(volatile unsigned char *pins, unsigned char pin, char *rxbyte) {
+   //
+   // read character into rxbyte on pins pin
+   //    assumes line driver (inverts bits)
+   //
+   *rxbyte = 0;
+   while (pin_test(*pins,pin))
+      //
+      // wait for start bit
+      //
+      ;
+   //
+   // delay to middle of first data bit
+   //
+   half_bit_delay();
+   bit_delay();
+   //
+   // unrolled loop to read data bits
+   //
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 0);
+   else
+      *rxbyte |= (0 &lt;&lt; 0);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 1);
+   else
+      *rxbyte |= (0 &lt;&lt; 1);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 2);
+   else
+      *rxbyte |= (0 &lt;&lt; 2);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 3);
+   else
+      *rxbyte |= (0 &lt;&lt; 3);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 4);
+   else
+      *rxbyte |= (0 &lt;&lt; 4);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 5);
+   else
+      *rxbyte |= (0 &lt;&lt; 5);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 6);
+   else
+      *rxbyte |= (0 &lt;&lt; 6);
+   bit_delay();
+   if pin_test(*pins,pin)
+      *rxbyte |= (1 &lt;&lt; 7);
+   else
+      *rxbyte |= (0 &lt;&lt; 7);
+   //
+   // wait for stop bit
+   //
+   bit_delay();
+   half_bit_delay();
+   }
+
+void put_char(volatile unsigned char *port, unsigned char pin, char txchar) {
+   //
+   // send character in txchar on port pin
+   //    assumes line driver (inverts bits)
+   //
+   // start bit
+   //
+   clear(*port,pin);
+   bit_delay();
+   //
+   // unrolled loop to write data bits
+   //
+   if bit_test(txchar,0)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,1)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,2)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,3)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,4)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,5)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,6)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   if bit_test(txchar,7)
+      set(*port,pin);
+   else
+      clear(*port,pin);
+   bit_delay();
+   //
+   // stop bit
+   //
+   set(*port,pin);
+   bit_delay();
+   //
+   // char delay
+   //
+   bit_delay();
+   }
+
+void put_string(volatile unsigned char *port, unsigned char pin, char *str) {
+   //
+   // print a null-terminated string
+   //
+   static int index;
+   index = 0;
+   do {
+      put_char(port, pin, str[index]);
+      ++index;
+      } while (str[index] != 0);
+   }
+
+int main(void) {
+   //
+   // main
+   //
+   static char chr;
+   static char buffer[max_buffer] = {0};
+   static int index;
+   //
+   // set clock divider to /1
+   //
+   CLKPR = (1 &lt;&lt; CLKPCE);
+   CLKPR = (0 &lt;&lt; CLKPS3) | (0 &lt;&lt; CLKPS2) | (0 &lt;&lt; CLKPS1) | (0 &lt;&lt; CLKPS0);
+   //
+   // initialize output pins
+   //
+   set(serial_port, serial_pin_out);
+   output(serial_direction, serial_pin_out);
+   //
+   // main loop
+   //
+   index = 0;
+   while (1) {
+      get_char(&amp;serial_pins, serial_pin_in, &amp;chr);
+      put_string(&amp;serial_port, serial_pin_out, "hello.ftdi.44.echo.c: you typed \"");
+      buffer[index++] = chr;
+      if (index == (max_buffer-1))
+         index = 0;
+      put_string(&amp;serial_port, serial_pin_out, buffer);
+      put_char(&amp;serial_port, serial_pin_out, '\"');
+      put_char(&amp;serial_port, serial_pin_out, 10); // new line
+      }
+   }
+</pre>
+<pre class="codearea">PROJECT=hello.ftdi.44.echo
+SOURCES=$(PROJECT).c
+MMCU=attiny44
+F_CPU = 20000000
+
+CFLAGS=-mmcu=$(MMCU) -Wall -Os -DF_CPU=$(F_CPU)
+
+$(PROJECT).hex: $(PROJECT).out
+	avr-objcopy -O ihex $(PROJECT).out $(PROJECT).c.hex;\
+	avr-size --mcu=$(MMCU) --format=avr $(PROJECT).out
+ 
+$(PROJECT).out: $(SOURCES)
+	avr-gcc $(CFLAGS) -I./ -o $(PROJECT).out $(SOURCES)
+ 
+program-bsd: $(PROJECT).hex
+	avrdude -p t44 -c bsd -U flash:w:$(PROJECT).c.hex
+
+program-dasa: $(PROJECT).hex
+	avrdude -p t44 -P /dev/ttyUSB0 -c dasa -U flash:w:$(PROJECT).c.hex
+
+program-avrisp2: $(PROJECT).hex
+	avrdude -p t44 -P usb -c avrisp2 -U flash:w:$(PROJECT).c.hex
+
+program-avrisp2-fuses: $(PROJECT).hex
+	avrdude -p t44 -P usb -c avrisp2 -U lfuse:w:0x5E:m
+
+program-usbtiny: $(PROJECT).hex
+	avrdude -p t44 -P usb -c usbtiny -U flash:w:$(PROJECT).c.hex
+
+program-usbtiny-fuses: $(PROJECT).hex
+	avrdude -p t44 -P usb -c usbtiny -U lfuse:w:0x5E:m
+
+program-dragon: $(PROJECT).hex
+	avrdude -p t44 -P usb -c dragon_isp -U flash:w:$(PROJECT).c.hex
+</pre>
+<p>Looking at the end of hello.ftdi.44.echo.c code, the &#8220;main&#8221; section is the setup that only runes once, and the while loop repeats forever.<br />
+I start from something simple by blinking an LED, then go one to blink 2nd one and the third one.</p>
+<p>To blink the LED, we need to first understand which LED goes to which pin. Here is the pin map.</p>
+<p><img data-recalc-dims="1" fetchpriority="high" decoding="async" class="alignnone size-full wp-image-452" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-8411.png?resize=602%2C220&#038;ssl=1" alt="ATtiny44-841" width="602" height="220" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-8411.png?w=602&amp;ssl=1 602w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-8411.png?resize=312%2C114&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-8411.png?resize=300%2C109&amp;ssl=1 300w" sizes="(max-width: 602px) 100vw, 602px" /> <img data-recalc-dims="1" decoding="async" class="alignnone size-large wp-image-453" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=628%2C190&#038;ssl=1" alt="ATTINY44-20" width="628" height="190" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=628%2C190&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=312%2C94&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=300%2C91&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=750%2C227&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?resize=800%2C243&amp;ssl=1 800w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATTINY44-20.jpg?w=1028&amp;ssl=1 1028w" sizes="(max-width: 628px) 100vw, 628px" /></p>
+<p>I looked up my board and here is what I have, yours might be different. It&#8217;s handy to put this in your code when coding and debuting your hardware, so you don&#8217;t need to look it up over and over again.</p>
+<p>LED 1 = PA2 = Pin2<br />
+LED2 = PA3 = Pin3<br />
+LED 3= PA7 = Pin 7<br />
+Button = PB2 = Pin 8 <img data-recalc-dims="1" decoding="async" class="alignnone size-large wp-image-344" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984-628x449.png?resize=628%2C449&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.29.40 PM" width="628" height="449" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=628%2C449&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=312%2C223&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=300%2C214&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=750%2C536&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=800%2C572&amp;ssl=1 800w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=1200%2C858&amp;ssl=1 1200w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?w=2000&amp;ssl=1 2000w" sizes="(max-width: 628px) 100vw, 628px" /></p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone  wp-image-356" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/fin_stuff_board2.gif?resize=258%2C361&#038;ssl=1" alt="fin_stuff_board2" width="258" height="361" /></p>
+<p>Below is what I use to replace the hello.ftdi.44.echo.c file. To avoid confusion, I rename the hello.ftdi.44.echo.c files. to blink_and_button.c. I then open the hello.ftdi.44.echo.c.make file and edit the first line from hello.ftdi.44.echo to blink_and_button.c. This will make the make file reference the blink_and_button.c when compiling the program. The .make file contains instructions on how to compiling the .c file.</p>
+<p>There seemed to be a lot of questions about what PINA and DDRA and PORTB and such actually did.</p>
+<div>Here&#8217;s an excellent write up from Greg Borenstein over in Playful Systems that starts with the basic Arduino blink code and breaks it down into what is ACTUALLY going on in the AVR and in its registers.</div>
+<div><a href="http://urbanhonking.com/ideasfordozens/2009/05/18/an_tour_of_the_arduino_interna/">http://urbanhonking.com/ideasfordozens/2009/05/18/an_tour_of_the_arduino_interna/</a></div>
+<div>Although he&#8217;s talking about an AVR with A,B,C,and D pins, just pretend he&#8217;s talking about your tiny44 with only A and B. (Dan Novy for this link)</div>
+<div></div>
+<pre lang="c">#include &lt;avr/io.h&gt;
+#include &lt;avr/delay.h&gt;
+
+#define blink_delay 10
+
+/*
+Pin Mapping
+LED 1 = PA2 = Pin 2
+LED2 = PA3 = Pin 3
+LED 3= PA7 = Pin 7
+Button = PB2 = Pin 8 
+*/
+
+int main(void)
+{
+	DDRA |= _BV(PA2);	// Enable output on LED pin 2
+	DDRA |= _BV(PA3);	// Enable output on LED pin 3
+	DDRA |= _BV(PA7);	// Enable output on LED pin 7
+
+	// Loop
+	while (1)
+	{
+		                // Upward direction
+				PORTA |= _BV(PA2);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+				PORTA |= _BV(PA3);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+				PORTA |= _BV(PA7);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+
+
+		                // Downward direction
+				PORTA |= _BV(PA7);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+		
+				PORTA |= _BV(PA3);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+
+				PORTA |= _BV(PA2);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+	}
+}
+</pre>
+<p>Now with the button</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>After I have all LED setup and blinking, I then added the button to trigger the if or else statement.</p>
+<p>I created the bi-directional blink LED pattern, where the LED blink from left to right without button press, then the other direction when the button is pressed.</p>
+<p>Here is my c code.<br />
+Here is my .make file which references the .c file at the beginning of the code.</p>
+<p><strong>To compile the program use this in your terminal (make sure you cd the right directory )</strong><br />
+$ sudo make -f hello.ftdi.44.echo.c.make</p>
+<p><strong>To make the the chip using the external clock so the programmer can talk to it use.</strong><br />
+$ sudo make -f hello.ftdi.44.echo.c.make program-usbtiny-fuses</p>
+<p><strong>To upload the program use this in your terminal</strong><br />
+$ sudo make -f hello.ftdi.44.echo.c.make program-usbtiny</p>
+<p>Now with the button</p>
+<pre lang="c">#include &lt;avr/io.h&gt;
+#include &lt;avr/delay.h&gt;
+
+#define blink_delay 10
+
+/*
+Pin Mapping
+LED 1 = PA2 = Pin 2
+LED2 = PA3 = Pin 3
+LED 3= PA7 = Pin 7
+Button = PB2 = Pin 8 
+*/
+
+int main(void)
+{
+	DDRA |= _BV(PA2);	// Enable output on LED pin 2
+	DDRA |= _BV(PA3);	// Enable output on LED pin 3
+	DDRA |= _BV(PA7);	// Enable output on LED pin 7
+
+	PORTB = _BV(PB2);	// Activate button
+
+
+	// Loop
+	while (1)
+	{
+		if (PINB &amp; _BV(PB2)) {
+
+		                // Upward direction
+				PORTA |= _BV(PA2);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+				PORTA |= _BV(PA3);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+				PORTA |= _BV(PA7);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+		}
+		else
+		{
+		                // Downward direction
+				PORTA |= _BV(PA7);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+		
+				PORTA |= _BV(PA3);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+
+				PORTA |= _BV(PA2);	// turn LED on
+				_delay_ms(blink_delay);
+				PORTA = 0;			// turn LED off
+				_delay_ms(blink_delay);
+
+		}
+
+			
+		
+
+	}
+}
+</pre>
+<p><a href="https://dankc.com/wp-content/uploads/2014/09/blink_and_button.zip">Download the Files</a></p>
+<h2>Programing with Arduino</h2>
+<p>Use it like Arduino, here is the pin map.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-full wp-image-360" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=602%2C220&#038;ssl=1" alt="ATtiny44-84" width="602" height="220" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?w=602&amp;ssl=1 602w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=312%2C114&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=300%2C109&amp;ssl=1 300w" sizes="auto, (max-width: 602px) 100vw, 602px" /></p>
+<p>Here is my blinking code &amp; video</p>
+<p><iframe loading="lazy" title="Electronics Design - LEDs+Button" width="500" height="281" src="https://www.youtube.com/embed/Eigd29T8BTA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>Using internal pullup to sense the push of the button since I don&#8217;t have a pull up resistor on the board.<br />
+pinMode(buttonPin, INPUT_PULLUP);</p>
+<pre lang="cpp" line="1">const int buttonPin = 8;     // the number of the pushbutton pin
+int buttonState = 0;         // variable for reading the pushbutton status
+int switcher=0;
+int delaytime =80;
+void setup() {   
+  
+  pinMode(buttonPin, INPUT_PULLUP); // using pullup to sense the push of the button
+  pinMode(7, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+
+  buttonState = digitalRead(buttonPin);
+  
+    if (buttonState == HIGH) { switcher = 1; }
+    else { switcher = 0; }    
+  
+  if (switcher == 1 ) {     
+  
+        digitalWrite(7, HIGH);   
+        delay (delaytime);
+        digitalWrite(7, LOW);           
+       digitalWrite(3, HIGH);   
+        delay (delaytime);
+        digitalWrite(3, LOW);   
+        digitalWrite(2, HIGH);   
+        delay (delaytime);
+        digitalWrite(2, LOW);   
+  } 
+    else if (switcher == 0 ) {     
+        digitalWrite(2, HIGH);   
+        delay (delaytime);
+        digitalWrite(2, LOW);   
+        digitalWrite(3, HIGH);   
+        delay (delaytime);
+        digitalWrite(3, LOW);   
+        digitalWrite(7, HIGH);   
+        delay (delaytime);
+        digitalWrite(7, LOW);                           
+  }
+}
+
+</pre>
+<h2>Arduino Servo Library will not work with Attiny 44</h2>
+<p>ATtiny44 has 8-bit Timer/Counter, but the Servo-library relies on having a 16-bit timer available.</p>
+<p>You can download <a href="https://github.com/fri000/Servo8Bit">Servo8Bit</a> Servo library for the ATtiny45/85.
+</p>
+<p>&nbsp;</p>
+<h2>Adding a light sensor to light up the LED</h2>
+<pre lang="c">int sensorPin = 7;    // select the input pin for the potentiometer
+int led = 6;    // select the input pin for the potentiometer
+int sensorValue;
+int brightness;
+void setup() {
+  // declare the ledPin as an OUTPUT:
+
+  pinMode(led, OUTPUT);
+
+}
+
+void loop() {
+  
+  sensorValue = analogRead(sensorPin);
+  brightness=map(sensorValue, 0, 20, 0, 255);
+  analogWrite(led, brightness);
+}
+</pre>
+<p>http://youtu.be/oLte1rdsGdA</p>
+<h2>Serial Print &#8230; Fail</h2>
+<p>Serial.begin(57600);  // does not work<br />
+Attiny 44 does not have serial communication.</p>
+        </div>
+    </div>    <span class="copyright">DAN K CHEN &copy; 2026</span>
+    <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/dankc_ai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="googlesitekit-consent-mode-js" src="https://dankc.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-consent-mode-755f1678e260138d789e.js"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"197576907","post":"17","tz":"-4","srv":"dankc.com","j":"1:16.2"} ]);
+_stq.push([ "clickTrackerInit", "197576907", "17" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202638.js"></script>
+<script id="wp-consent-api-js-extra">
+var consent_api = {"consent_type":"","waitfor_consent_hook":"","cookie_expiration":"30","cookie_prefix":"wp_consent","services":[]};
+//# sourceURL=wp-consent-api-js-extra
+</script>
+<script id="wp-consent-api-js" src="https://dankc.com/wp-content/plugins/wp-consent-api/assets/js/wp-consent-api.min.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"../wp-includes/js/wp-emoji-release.min.js?ver=7.1.1"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=../wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

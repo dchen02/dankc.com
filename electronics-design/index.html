@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics Design - Dan K Chen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Google tag (gtag.js) consent mode dataLayer added by Site Kit -->
+<script id="google_gtagjs-js-consent-mode-data-layer">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500});
+window._googlesitekitConsentCategoryMap = {"statistics":["analytics_storage"],"marketing":["ad_storage","ad_user_data","ad_personalization"],"functional":["functionality_storage","security_storage"],"preferences":["personalization_storage"]};
+window._googlesitekitConsents = {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500};
+</script>
+<!-- End Google tag (gtag.js) consent mode dataLayer added by Site Kit -->
+<meta name="description" content="ATtiny44 is a small and cheap micro controller which you can program it like an Arduino board but with limited pins with no hardware serial.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="index.html">
+<meta property="og:url" content="../wpse-assets/662ba84adc0211bf.bin">
+<meta property="og:site_name" content="Dan K Chen">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:author" content="">
+<meta property="article:publisher" content="">
+<meta property="article:section" content="Explorations">
+<meta property="og:title" content="Electronics Design - Dan K Chen">
+<meta property="og:description" content="ATtiny44 is a small and cheap micro controller which you can program it like an Arduino board but with limited pins with no hardware serial.">
+<meta property="og:image" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?fit=3264%2C2448&#038;ssl=1">
+<meta property="og:image:secure_url" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?fit=3264%2C2448&#038;ssl=1">
+<meta property="og:image:width" content="3264">
+<meta property="og:image:height" content="2448">
+<meta property="fb:pages" content="">
+<meta property="fb:app_id" content="">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="">
+<meta name="twitter:creator" content="">
+<meta name="twitter:title" content="Electronics Design - Dan K Chen">
+<meta name="twitter:description" content="ATtiny44 is a small and cheap micro controller which you can program it like an Arduino board but with limited pins with no hardware serial.">
+<meta name="twitter:image" content="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?fit=3264%2C2448&#038;ssl=1">
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='preconnect' href='//i0.wp.com' />
+<link rel='preconnect' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Dan K Chen &raquo; Feed" href="../feed/index.html" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="../wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdankc.com%2Felectronics-design%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="../wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdankc.com%2Felectronics-design%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='parmesan-style-css' href='../wp-content/themes/dankc_ai/style.css' media='all' />
+<link rel='stylesheet' id='parmesan-font-css' href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&#038;display=swap&#038;ver=7.1.1' media='all' />
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-LZNJLS1QRM" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["dankc.com"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-LZNJLS1QRM", {"googlesitekit_post_type":"post"});
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="../wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="../wp-json/wp/v2/posts/13/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="../xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.1" />
+<link rel='shortlink' href='../?p=13' />
+<meta name="generator" content="Site Kit by Google 1.187.0" />
+<!-- Google AdSense meta tags added by Site Kit -->
+<meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236">
+<meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com">
+<!-- End Google AdSense meta tags added by Site Kit -->
+</head>
+<body class="wp-singular post-template-default single single-post postid-13 single-format-standard wp-theme-dankc_ai">
+        <header class="flex flex-align">
+        <a class="screen-reader-text" href="#content">Skip to Content</a>
+        <a href="../index.html" class="flex flex-align">
+                        <div>
+                Dan K Chen            </div>
+        </a>
+        <div class="menu-menu-1-container"><ul id="menu-menu-1" class="menu"><li id="menu-item-3114" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-has-children menu-item-3114"><a href="../category/design/index.html">Design</a>
+<ul class="sub-menu">
+	<li id="menu-item-3116" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-3116"><a href="../category/design/interaction/index.html">Interactive</a></li>
+</ul>
+</li>
+<li id="menu-item-3115" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-3115"><a href="../category/explorations/index.html">Explorations</a></li>
+<li id="menu-item-3293" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3293"><a href="../about/index.html">About</a></li>
+</ul></div>    </header>
+    <div id="content" class="parmesan-post container flex flex-justify">
+        <div class="content flex flex-column">
+            <div class="heading">Electronics Design</div>
+            <h2>Design the Board</h2>
+<p>I designed my board using eagle with the following <a href="https://learn.sparkfun.com/tutorials/using-eagle-schematic">tutorial</a> on sparkfun.com.</p>
+<p>I used the <a href="http://fab.cba.mit.edu/classes/863.14/tutorials/electronics_design/fab.lbr">fab.lbr</a>, to drop parts library on my board. Once you download the fab.lrb, click on add a part, then you will see the parts list for you to drop in. The preview window is very helpful when determining the package.</p>
+<p><img data-recalc-dims="1" fetchpriority="high" decoding="async" class="alignnone size-medium wp-image-341" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?resize=312%2C321&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.10.32 PM" width="312" height="321" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?resize=312%2C321&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?resize=628%2C648&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?resize=300%2C309&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?resize=750%2C773&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.10.32-PM.png?w=814&amp;ssl=1 814w" sizes="(max-width: 312px) 100vw, 312px" /></p>
+<p>I used hello.ftdi.44 layout as the template and added 3 LEDs and on button.</p>
+<p><img data-recalc-dims="1" decoding="async" class="alignnone size-medium wp-image-339" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44.components.jpg?resize=312%2C226&#038;ssl=1" alt="hello.ftdi.44.components" width="312" height="226" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44.components.jpg?resize=312%2C226&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44.components.jpg?resize=300%2C217&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44.components.jpg?w=524&amp;ssl=1 524w" sizes="(max-width: 312px) 100vw, 312px" /> <img data-recalc-dims="1" decoding="async" class="alignnone size-medium wp-image-338" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?resize=312%2C292&#038;ssl=1" alt="hello.ftdi.44 copy" width="312" height="292" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?resize=312%2C292&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?resize=628%2C587&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?resize=300%2C280&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?resize=750%2C702&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/hello.ftdi_.44-copy.png?w=1397&amp;ssl=1 1397w" sizes="(max-width: 312px) 100vw, 312px" /></p>
+<p>Using Net and Wire tools, your Schematic should look something like this. PS: Make sure you use GND and V+ 5V in &#8220;Supply 1&#8221; Part list. This is the professional way to do it.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-large wp-image-343" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?resize=628%2C336&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.22.14 PM" width="628" height="336" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?resize=628%2C336&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?resize=312%2C167&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?resize=300%2C160&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?resize=750%2C402&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.22.14-PM.png?w=2000&amp;ssl=1 2000w" sizes="auto, (max-width: 628px) 100vw, 628px" /></p>
+<p>Once I lay the board out, I generated the board within Eagle. I moved all the parts to the center and tried to arrange them somewhat like the hello.ftdi.44 layout, but with spacings that would fit my buttons and LEDs. There are 4 open pins on ATtiny44 and I used all of them. (I probably should put the button on the digital pin, as later I will find out. It&#8217;s also waste of a PWM pin for fading the LED)</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone wp-image-344 size-large" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984-628x449.png?resize=628%2C449&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.29.40 PM" width="628" height="449" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=628%2C449&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=312%2C223&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=300%2C214&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=750%2C536&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=800%2C572&amp;ssl=1 800w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?resize=1200%2C858&amp;ssl=1 1200w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.29.40-PM-e1413322293984.png?w=2000&amp;ssl=1 2000w" sizes="auto, (max-width: 628px) 100vw, 628px" /></p>
+<h2>Export the Board</h2>
+<p>Click on Layer Setting icon (Blue, red &amp; green square layering icon), and only leave the Top layer on. that will only give you the wire outlines for you to mill later.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-medium wp-image-345" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.33.31-PM.png?resize=312%2C402&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.33.31 PM" width="312" height="402" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.33.31-PM.png?resize=312%2C402&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.33.31-PM.png?resize=620%2C800&amp;ssl=1 620w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.33.31-PM.png?resize=300%2C386&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.33.31-PM.png?w=630&amp;ssl=1 630w" sizes="auto, (max-width: 312px) 100vw, 312px" /></p>
+<p>File &gt; Export &gt; Image &#8230;  as PNG file at 600 dpi, and make it black &amp; white.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone wp-image-346 size-medium" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.34.01-PM.png?resize=312%2C231&#038;ssl=1" alt="Screen Shot 2014-10-14 at 5.34.01 PM" width="312" height="231" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.34.01-PM.png?resize=312%2C231&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.34.01-PM.png?resize=628%2C466&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.34.01-PM.png?resize=300%2C222&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/Screen-Shot-2014-10-14-at-5.34.01-PM.png?w=700&amp;ssl=1 700w" sizes="auto, (max-width: 312px) 100vw, 312px" /></p>
+<p>&nbsp;</p>
+<p>To create the outline for the milling machine to cut, I used photoshop. I created 2 files, border file and trace file. I opened the trace file in photoshop and do Image &gt; Canvas Size, and increase the size by 0.1 inche for heigh and width. For the border file, I did the same thing as for the trace file, but I then inverted the image, Image &gt; Adjustment &gt; Invert, and then used Marquee tool to select the center part, then fill it with white.</p>
+<p>&nbsp;</p>
+<h2>Making the Board</h2>
+<p>If the milling machine started to do something artistic, it&#8217;s probably the communication issue, talk to your TA about this.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-medium wp-image-349" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=312%2C416&#038;ssl=1" alt="IMG_9599" width="312" height="416" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=312%2C416&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=600%2C800&amp;ssl=1 600w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=300%2C400&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=750%2C1000&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?resize=1200%2C1600&amp;ssl=1 1200w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9599.jpg?w=2000&amp;ssl=1 2000w" sizes="auto, (max-width: 312px) 100vw, 312px" /> <img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-medium wp-image-350" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?resize=312%2C415&#038;ssl=1" alt="IMG_9598" width="312" height="415" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?resize=312%2C415&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?resize=600%2C800&amp;ssl=1 600w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?resize=300%2C399&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?resize=750%2C999&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9598.jpg?w=1000&amp;ssl=1 1000w" sizes="auto, (max-width: 312px) 100vw, 312px" /></p>
+<p>Opps, I made 2 mistakes.</p>
+<p>#1. I forgot to wire the TX pin after I change my schematic.<br />
+#2  The wires in the middle of the IC are too close.</p>
+<p>I fixed #2 by doing the DRU command in Eagle, decrease the line size, and make the snap grid smaller.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-large wp-image-352" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?resize=628%2C469&#038;ssl=1" alt="IMG_9600x" width="628" height="469" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?resize=628%2C469&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?resize=312%2C233&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?resize=300%2C224&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?resize=750%2C560&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9600x.jpg?w=1221&amp;ssl=1 1221w" sizes="auto, (max-width: 628px) 100vw, 628px" /></p>
+<p>Final product. The right one is using the -1 filling path, 4 for the left in Fab Mod.<img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-large wp-image-353" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?resize=628%2C422&#038;ssl=1" alt="2b" width="628" height="422" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?resize=628%2C422&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?resize=312%2C210&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?resize=300%2C201&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?resize=750%2C504&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/2b.jpg?w=2000&amp;ssl=1 2000w" sizes="auto, (max-width: 628px) 100vw, 628px" /></p>
+<p>Stuffing the board.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-full wp-image-356" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/fin_stuff_board2.gif?resize=507%2C709&#038;ssl=1" alt="fin_stuff_board2" width="507" height="709" /></p>
+<h2>&#8220;Arduinolized&#8221; the board / Burn boot loader (MAC Only)</h2>
+<p>Hardware: USB FTDI Cable + FabISP + Your Board (LED + Button)</p>
+<p>Software: <a href="http://arduino.cc/en/Main/OldSoftwareReleases">Arduino 1.0</a> + <a href="https://github.com/damellis/attiny/archive/master.zip">ATtiny master.zip</a> (put it in the folder like this <strong>Documents &gt; Arduino &gt; hardware &gt; attiny</strong>)</p>
+<p>For more details go here<a href="%20http://highlowtech.org/?p=1695"> http://highlowtech.org/?p=1695</a></p>
+<p>Open Arduino 1.o, then go to</p>
+<p><strong>Tools</strong> &gt; <strong>Board</strong> &gt; <strong>ATtiny 44 (external 20Mz clock)</strong><br />
+<strong>Tools</strong> &gt; <strong>Serial Port</strong> &gt; <strong>Dev/tty.usb.serial</strong>&#8230;. usually 2nd one up from the bottom.<br />
+<strong>Tools </strong>&gt;<strong> Burn Bootloader</strong></p>
+<p>You only need to do this once.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-large wp-image-359" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=628%2C471&#038;ssl=1" alt="IMG_9653" width="628" height="471" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=628%2C471&amp;ssl=1 628w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=312%2C233&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=300%2C225&amp;ssl=1 300w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=750%2C562&amp;ssl=1 750w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=600%2C450&amp;ssl=1 600w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=1200%2C900&amp;ssl=1 1200w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?resize=800%2C600&amp;ssl=1 800w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?w=2000&amp;ssl=1 2000w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/IMG_9653.jpg?w=3000&amp;ssl=1 3000w" sizes="auto, (max-width: 628px) 100vw, 628px" /></p>
+<h2>Upload Your Sketch to Blink LEDs</h2>
+<p>Use it like Arduino, here is the pin map.</p>
+<p><img data-recalc-dims="1" loading="lazy" decoding="async" class="alignnone size-full wp-image-360" src="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=602%2C220&#038;ssl=1" alt="ATtiny44-84" width="602" height="220" srcset="https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?w=602&amp;ssl=1 602w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=312%2C114&amp;ssl=1 312w, https://i0.wp.com/dankc.com/wp-content/uploads/2014/09/ATtiny44-841.png?resize=300%2C109&amp;ssl=1 300w" sizes="auto, (max-width: 602px) 100vw, 602px" /></p>
+<p>Here is my blinking code &amp; video</p>
+<p><iframe loading="lazy" title="Electronics Design - LEDs+Button" width="500" height="281" src="https://www.youtube.com/embed/Eigd29T8BTA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+<p>Using internal pullup to sense the push of the button since I don&#8217;t have a pull up resistor on the board.<br />
+pinMode(buttonPin, INPUT_PULLUP);</p>
+<pre lang="cpp" line="1">const int buttonPin = 8;     // the number of the pushbutton pin
+int buttonState = 0;         // variable for reading the pushbutton status
+int switcher=0;
+int delaytime =80;
+void setup() {   
+  
+  pinMode(buttonPin, INPUT_PULLUP); // using pullup to sense the push of the button
+  pinMode(7, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+
+  buttonState = digitalRead(buttonPin);
+  
+    if (buttonState == HIGH) { switcher = 1; }
+    else { switcher = 0; }    
+  
+  if (switcher == 1 ) {     
+  
+        digitalWrite(7, HIGH);   
+        delay (delaytime);
+        digitalWrite(7, LOW);           
+       digitalWrite(3, HIGH);   
+        delay (delaytime);
+        digitalWrite(3, LOW);   
+        digitalWrite(2, HIGH);   
+        delay (delaytime);
+        digitalWrite(2, LOW);   
+  } 
+    else if (switcher == 0 ) {     
+        digitalWrite(2, HIGH);   
+        delay (delaytime);
+        digitalWrite(2, LOW);   
+        digitalWrite(3, HIGH);   
+        delay (delaytime);
+        digitalWrite(3, LOW);   
+        digitalWrite(7, HIGH);   
+        delay (delaytime);
+        digitalWrite(7, LOW);                           
+  }
+}
+
+</pre>
+<p>&nbsp;</p>
+<h2>Other Tips tricks</h2>
+<p>Picking the right resistor for the LED</p>
+<blockquote class="wp-embedded-content" data-secret="xQekX6T7Z7"><p><a href="https://www.evilmadscientist.com/2012/resistors-for-leds/">Basics: Picking Resistors for LEDs</a></p></blockquote>
+<p><iframe loading="lazy" class="wp-embedded-content" sandbox="allow-scripts" security="restricted" style="position: absolute; clip: rect(1px, 1px, 1px, 1px);" title="&#8220;Basics: Picking Resistors for LEDs&#8221; &#8212; Evil Mad Scientist Laboratories" src="https://www.evilmadscientist.com/2012/resistors-for-leds/embed/#?secret=4psMmqztmV#?secret=xQekX6T7Z7" data-secret="xQekX6T7Z7" width="500" height="282" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+        </div>
+    </div>    <span class="copyright">DAN K CHEN &copy; 2026</span>
+    <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/dankc_ai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="googlesitekit-consent-mode-js" src="https://dankc.com/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-consent-mode-755f1678e260138d789e.js"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"197576907","post":"13","tz":"-4","srv":"dankc.com","j":"1:16.2"} ]);
+_stq.push([ "clickTrackerInit", "197576907", "13" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202638.js"></script>
+<script id="wp-consent-api-js-extra">
+var consent_api = {"consent_type":"","waitfor_consent_hook":"","cookie_expiration":"30","cookie_prefix":"wp_consent","services":[]};
+//# sourceURL=wp-consent-api-js-extra
+</script>
+<script id="wp-consent-api-js" src="https://dankc.com/wp-content/plugins/wp-consent-api/assets/js/wp-consent-api.min.js"></script>
+<script data-wp-strategy="defer" defer id="wp-embed-js" src="https://c0.wp.com/c/7.1.1/wp-includes/js/wp-embed.min.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"../wp-includes/js/wp-emoji-release.min.js?ver=7.1.1"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=../wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>
