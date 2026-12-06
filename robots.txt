@@ -3,4 +3,4 @@ Allow: /
 Disallow: /original/
 Disallow: /_ig-source/
 
-Sitemap: https://danchen.me/sitemap.xml
+Sitemap: https://dankc.com/sitemap.xml
